@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Factorial Calculator</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, sans-serif;
+
+        /* PERFECT CENTER ALIGNMENT */
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+
+        background:#f2f2f2;
+        transition:0.3s;
+    }
+
+    .dark{
+        background:#111;
+        color:white;
+    }
+
+    .container{
+        width:330px;
+        background:white;
+        padding:20px;
+        border-radius:18px;
+        box-shadow:0 0 15px rgba(0,0,0,0.2);
+        text-align:center;
+        transition:0.3s;
+    }
+
+    .dark .container{
+        background:#222;
+        color:white;
+        box-shadow:0 0 15px rgba(255,255,255,0.1);
+    }
+
+    /* Input smaller */
+    input{
+        width:130px;
+        padding:8px;
+        border-radius:8px;
+        border:1px solid #999;
+        font-size:15px;
+    }
+
+    .dark input{
+        background:#333;
+        color:white;
+        border:1px solid #666;
+    }
+
+    button{
+        padding:8px 14px;
+        margin:5px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        font-size:14px;
+        display:flex;
+        align-items:center;
+        gap:6px;
+        background:#007bff;
+        color:white;
+        transition:0.2s;
+        justify-content:center;
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    button:hover{ opacity:0.8; }
+
+    #copyBtn{
+        display:none;
+        background:#28a745;
+    }
+
+    #result{
+        margin-top:10px;
+        font-size:16px;
+        font-weight:bold;
+    }
+
+    /* FOOTER SLIDER */
+    #footer-slide{
+        position:fixed;
+        bottom:0;
+        left:0;
+        width:100%;
+        padding:10px;
+        background:black;
+        color:white;
+        font-size:15px;
+        white-space:nowrap;
+        overflow:hidden;
+    }
+
+    #slide-text{
+        display:inline-block;
+        animation:slide 16s linear infinite;
+        font-weight:bold;
+
+        /* Multicolor gradient */
+        background:linear-gradient(to right, 
+            #ff4d4d, 
+            #ff9933, 
+            #ffff00, 
+            #33cc33, 
+            #3399ff, 
+            #9933ff
+        );
+        -webkit-background-clip:text;
+        color:transparent;
+    }
+
+    @keyframes slide{
+        0%{ transform:translateX(100%); }
+        100%{ transform:translateX(-100%); }
+    }
+
+    .icons{
+        font-size:17px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Dark Mode Toggle -->
+    <button id="darkToggle"><span class="icons">🌙</span> Dark Mode</button>
+
+    <div style="margin-top:10px;">
+        <input type="number" id="num" placeholder="Enter no.">
+    </div>
+
+    <button onclick="calculate()"><span class="icons">🧮</span> Calculate</button>
+    <button onclick="sample()"><span class="icons">🎲</span> Sample</button>
+    <button id="copyBtn" onclick="copyResult()"><span class="icons">📋</span> Copy</button>
+
+    <p id="result"></p>
+</div>
+
+<!-- Footer slider -->
+<div id="footer-slide">
+    <span id="slide-text">If there is any fault in any tool please let us know</span>
+</div>
+
+<script>
+    const body = document.body;
+    const numInput = document.getElementById("num");
+    const result = document.getElementById("result");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function factorial(n){
+        if(n === 0 || n === 1) return 1;
+        let f = 1;
+        for(let i=2;i<=n;i++){
+            f *= i;
+        }
+        return f;
+    }
+
+    function calculate(){
+        let n = Number(numInput.value);
+
+        if(!n || n < 0){
+            result.innerHTML = "Please enter a valid number.";
+            copyBtn.style.display="none";
+            return;
+        }
+
+        let f = factorial(n);
+        result.innerHTML = `<b>Factorial:</b> ${f}`;
+        copyBtn.style.display="inline-flex";
+    }
+
+    function sample(){
+        numInput.value = 5;
+        calculate();
+    }
+
+    function copyResult(){
+        navigator.clipboard.writeText(result.innerText);
+        alert("Copied!");
+    }
+
+    // Dark Mode Toggle
+    document.getElementById("darkToggle").onclick = ()=>{
+        body.classList.toggle("dark");
+    };
+</script>
+
+</body>
+</html>
